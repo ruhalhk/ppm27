@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="robots" content="noindex">
+<script>(function(){function t(m){var d=document.getElementById('gb');if(!d){d=document.createElement('div');d.id='gb';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#b3261e;color:#fff;padding:10px 14px;border-radius:10px;font:600 14px system-ui,sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent=m}
+window.addEventListener('error',function(e){t('Galat skrip: '+(e.message||e))});
+window.addEventListener('unhandledrejection',function(e){t('Galat: '+((e.reason&&e.reason.message)||e.reason))});
+setTimeout(function(){if(!window.__ok)t('Skrip aplikasi belum termuat. Muat ulang dengan Ctrl+Shift+R. Jika tetap begini, periksa baris API_URL di index.html (tanda kutip jangan terhapus).')},8000)})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +104,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <button class="btn" id="bMasuk" type="submit">Masuk</button>
       <p class="galat" id="gLogin" role="alert"></p>
     </form>
+    <p style="margin:14px 0 0;text-align:center;color:rgba(255,255,255,.72);font-size:.75rem">Versi 2 · GitHub Pages</p>
   </div>
 </section>
 
@@ -120,9 +126,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <script>
 const $=s=>document.querySelector(s);
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a)){x==='class'?e.className=y:x.startsWith('on')?e.addEventListener(x.slice(2),y):e.setAttribute(x,y)}k.flat().forEach(c=>e.append(c));return e};
-const API_URL=https://script.google.com/macros/s/AKfycbyncn0EUns1zUl70dkWRTvK3FVDiRsK4iweXKk7yCAFPPQaDzl0SEgOcUOvq30YAcPB/exec   // alamat deployment Apps Script, contoh: https://script.google.com/macros/s/AKfy.../exec
+const API_URL=https://script.google.com/macros/s/AKfycbyncn0EUns1zUl70dkWRTvK3FVDiRsK4iweXKk7yCAFPPQaDzl0SEgOcUOvq30YAcPB/exec;   // alamat deployment Apps Script, contoh: https://script.google.com/macros/s/AKfy.../exec
 const run=async(fn,...a)=>{
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(API_URL))throw new Error('Alamat server belum diatur. Isi API_URL di bagian atas skrip pada file index.html dengan URL deployment Apps Script.');
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))throw new Error('Alamat server belum diatur. Isi API_URL di bagian atas skrip pada file index.html dengan URL deployment Apps Script.');
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a}),signal:ctl.signal,redirect:'follow'});
@@ -206,4 +212,5 @@ function kartu(s){
   tandai(s.ind!=null?s.grade:'',s.rata);segar();
   const sub=[s.kelas,s.desa,s.kec].filter(Boolean).join(', ');
   return h('details',{class:'s'},h('summary',{},h('div',{class:'av'},inisial(s.nama)),h('div',{class:'nm'},s.nama,sub?h('small',{},sub):''),badge),body)}
+window.__ok=1;
 </script></body></html>
