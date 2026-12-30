@@ -126,7 +126,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <script>
 const $=s=>document.querySelector(s);
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a)){x==='class'?e.className=y:x.startsWith('on')?e.addEventListener(x.slice(2),y):e.setAttribute(x,y)}k.flat().forEach(c=>e.append(c));return e};
-const API_URL=https://script.google.com/macros/s/AKfycbyncn0EUns1zUl70dkWRTvK3FVDiRsK4iweXKk7yCAFPPQaDzl0SEgOcUOvq30YAcPB/exec;   // alamat deployment Apps Script, contoh: https://script.google.com/macros/s/AKfy.../exec
+const API_URL='https://script.google.com/macros/s/AKfycbyncn0EUns1zUl70dkWRTvK3FVDiRsK4iweXKk7yCAFPPQaDzl0SEgOcUOvq30YAcPB/exec';   // alamat deployment Apps Script, contoh: https://script.google.com/macros/s/AKfy.../exec
 const run=async(fn,...a)=>{
   if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))throw new Error('Alamat server belum diatur. Isi API_URL di bagian atas skrip pada file index.html dengan URL deployment Apps Script.');
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
